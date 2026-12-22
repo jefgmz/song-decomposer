@@ -1,0 +1,69 @@
+# Acceptance thresholds for the eval harness. A change that breaks one of these does not merge.
+# Values are tuned to what the current backends achieve, minus nothing: tighten as we improve.
+
+synthetic:
+  onset_f1_min: 0.93          # per instrument, ±25 ms
+  onset_mae_ms_max: 0.5       # median |timing error| after bias removal
+  onset_bias_ms_max: 0.5      # residual bias after calibration (timing_bias_ms)
+  tempo_bpm_err_max: 0.05     # constant-tempo scenarios
+  tempo_bpm_err_max_live: 1.0 # breathing tempo: mean BPM
+  swing_err_max: 1.5          # percentage points, vs oracle
+  offset_err_max_ms: 2.0      # per-instrument placement vs kick, vs oracle
+  humanization_err_max_ms: 1.5
+  pocket_err_max_ms: 3.0
+  require: [click_locked, downbeat, feel, pattern, bass_role]
+
+  # Known limitations, documented instead of hidden. Each needs a reason.
+  overrides:
+    hiphop_swing_ghosts:
+      onset_f1_min: {snare: 0.5}
+      reason: >-
+        Ghost notes (~-19 dB) sit inside the NMF leakage band of the snare gate. Needs a
+        ghost-aware model (ADTOF or a learned candidate classifier).
+    tech_house_layered_kick:
+      onset_bias_ms_max: {kick: 1.0}
+      reason: >-
+        The layered kick is timed on its 1-5 kHz click (attack stage). That band's zero-phase
+        filter pre-rings ~0.5 ms, while timing_bias_ms is calibrated on the classic kick. Inaudible;
+        recalibrate per kick type once real kicks are annotated (golden set).
+    trap_rolls:
+      half_time: true
+      pattern: trap_half
+      reason: >-
+        Trap written at 140 BPM is counted at 70 by most listeners (GTZAN hip hop is annotated that way,
+        finding 31). The report gives 70 and offers 140.
+    tech_house_mix:
+      two_beat_loop: true
+      reason: Same as tech_house_bass_bleed. It chooses beat 3 with a confidence of 0.6, which is fair.
+    tech_house_bass_bleed:
+      two_beat_loop: true
+      reason: >-
+        Kick, clap and hats repeat every two beats for the whole loop: beat 1 and beat 3 sound the same and
+        nothing in 32 identical bars tells them apart.
+    tech_house_perc:
+      onset_f1_min: {hihat: 0.8}
+      onset_bias_ms_max: {kick: 1.0}
+      reason: >-
+        Same layered kick as above. Its broadband click lands at the hat gate (-10.8 dB vs -10.5 dB)
+        once percussion shifts the typical NMF level, so ~23 kicks also read as closed hats. Neither
+        the level (1.4 dB margin) nor the 7-15k / 1-5k ratio separates click from a hat on the kick
+        (finding 19): needs a kick-aware hat gate learned on real kicks.
+
+gmd:
+  # Regression gate: what the current backends achieve on 40 real performances (2026-12-16),
+  # with a small margin. Must not get worse.
+  baseline:
+    onset_f1_min: 0.85            # median over files and instruments
+    onset_mae_ms_max: 0.2
+    offset_err_max_ms: 4.5        # median |error| of snare/hat vs kick, against the fitted oracle
+    humanization_err_max_ms: 1.5
+    swing_err_max: 1.5
+    tempo_bpm_err_max: 0.1        # median over all files
+    tempo_wrong_rate_max: 0.2     # 3:2 or other non-musical metrical levels
+    tempo_octave_rate_max: 0.25   # half/double time: musical ambiguity, reported as alternative
+    feel_agreement_min: 0.9
+  # Where we are going. Shown in the output, never fails the run.
+  targets:
+    offset_err_max_ms: 3.0
+    tempo_wrong_rate_max: 0.05
+    onset_f1_min: 0.93
