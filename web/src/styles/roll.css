@@ -1,0 +1,170 @@
+/* Piano roll of the transcribed notes: toolbar, gutter, scrolling window with a canvas pinned inside. */
+.roll {
+  min-width: 0;
+}
+.roll__loading {
+  height: 280px;
+  border-radius: var(--r-md);
+  background: var(--panel-2);
+}
+.roll__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+.roll__hint,
+.roll__volume {
+  font-size: var(--fs-sm);
+}
+.roll__volume {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+.roll__volume input {
+  width: 110px;
+  accent-color: var(--accent);
+}
+.roll .btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.roll__zoom {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.roll__zoom .btn--icon {
+  width: 28px;
+}
+.roll__span {
+  min-width: 84px;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.roll__frame {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.roll__gutter {
+  display: flex;
+  flex-direction: column;
+  min-width: 40px;
+}
+.roll__key {
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding-right: 8px;
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.roll__key--bass {
+  justify-content: flex-end;
+  font-family: var(--font-readout);
+  font-size: 10px;
+}
+.roll__key--bass.roll__key--shaded {
+  color: var(--faint);
+  background: rgba(0, 0, 0, 0.16);
+}
+.roll__key--drums {
+  padding-left: 8px;
+  border-left: 3px solid var(--c);
+}
+.roll__scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  border-radius: var(--r-sm);
+}
+.roll__view {
+  position: sticky;
+  left: 0;
+  overflow: hidden;
+}
+.roll__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  font-family: var(--font-ui);
+}
+.roll__head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(244, 241, 232, 0.5);
+  pointer-events: none;
+}
+.roll__tip {
+  position: absolute;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 0 10px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--raised);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.roll__tip-pos {
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+.roll__empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 0);
+  padding: 4px 12px;
+  border-radius: var(--r-md);
+  background: var(--panel);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.roll__text {
+  margin-top: 10px;
+  font-size: var(--fs-sm);
+}
+.roll__text summary {
+  width: max-content;
+  color: var(--muted);
+  cursor: pointer;
+}
+.roll__text summary:hover {
+  color: var(--text);
+}
+.roll__text .table {
+  margin-top: 8px;
+}
+.roll__text tbody th {
+  color: var(--text);
+  padding: 6px 10px 6px 0;
+}
+.roll__text td {
+  padding: 6px 10px 6px 0;
+}
+@media (max-width: 560px) {
+  .roll__empty {
+    white-space: normal;
+    width: 90%;
+    text-align: center;
+  }
+}

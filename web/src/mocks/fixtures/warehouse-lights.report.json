@@ -1,0 +1,860 @@
+{
+  "schema_version": "0.1",
+  "generator": "song-decomposer 0.1.0",
+  "source": {
+    "file": "1A - Warehouse Lights (Club Mix).mp3",
+    "duration_s": 358.065,
+    "sample_rate": 44100,
+    "fingerprint": "d55eb9fce9635bda"
+  },
+  "separation": "demucs:htdemucs",
+  "drum_method": "nmf",
+  "analyzers": {
+    "loudness": "0.1.0",
+    "separation": "0.1.0",
+    "key": "0.1.0",
+    "drums": "0.6.1",
+    "grid": "0.3.1",
+    "voices": "0.7.0",
+    "groove": "0.4.0",
+    "patterns": "0.2.0",
+    "pocket": "0.2.0"
+  },
+  "tempo": {
+    "bpm": {
+      "value": 124.0,
+      "confidence": 0.7649999999999997,
+      "unit": "BPM",
+      "note": null
+    },
+    "alternatives_bpm": [
+      62.0
+    ],
+    "click_locked": {
+      "value": true,
+      "confidence": 0.7267499999999997,
+      "unit": null,
+      "note": null
+    },
+    "drift_ms": 0.56,
+    "first_downbeat_s": {
+      "value": 0.9699,
+      "confidence": 0.26172474558944864,
+      "unit": "s",
+      "note": null
+    },
+    "time_signature": "4/4",
+    "anchor": "kick"
+  },
+  "key": {
+    "key": {
+      "value": "G# minor",
+      "confidence": 0.357,
+      "unit": null,
+      "note": null
+    },
+    "camelot": "1A",
+    "alternatives": [
+      "G# major",
+      "D# major"
+    ]
+  },
+  "loudness": {
+    "integrated_lufs": {
+      "value": -8.02,
+      "confidence": 1.0,
+      "unit": "LUFS",
+      "note": null
+    },
+    "true_peak_dbtp": 0.77,
+    "lra_lu": 3.89,
+    "plr_db": 8.79,
+    "crest_db": 9.97
+  },
+  "groove": {
+    "feel": {
+      "value": "binary",
+      "confidence": 0.7649999999999999,
+      "unit": null,
+      "note": null
+    },
+    "swing_16": {
+      "value": 47.7,
+      "confidence": 0.19189754309466933,
+      "unit": "%",
+      "note": null
+    },
+    "swing_8": {
+      "value": 49.7,
+      "confidence": 0.7649999744092385,
+      "unit": "%",
+      "note": null
+    },
+    "swing_source": "hihat",
+    "humanization_ms": {
+      "value": 0.0,
+      "confidence": 0.7649999999999999,
+      "unit": "ms",
+      "note": null
+    },
+    "timing_style": {
+      "value": "quantized",
+      "confidence": 0.7649999999999999,
+      "unit": null,
+      "note": null
+    },
+    "instruments": [
+      {
+        "instrument": "kick",
+        "hits": 500,
+        "offset_ms": {
+          "value": 0.07,
+          "confidence": 0.7649999997004467,
+          "unit": "ms",
+          "note": null
+        },
+        "placement": "on_grid",
+        "jitter_ms": 0.33,
+        "positions": [
+          {
+            "step": 0,
+            "label": "1",
+            "count": 497,
+            "offset_ms": 0.07,
+            "jitter_ms": 0.33,
+            "velocity": 0.799
+          },
+          {
+            "step": 3,
+            "label": "a",
+            "count": 3,
+            "offset_ms": -0.03,
+            "jitter_ms": 0.04,
+            "velocity": 0.57
+          }
+        ],
+        "ghost_notes": null
+      },
+      {
+        "instrument": "perc",
+        "hits": 1694,
+        "offset_ms": {
+          "value": -1.28,
+          "confidence": 0.765,
+          "unit": "ms",
+          "note": null
+        },
+        "placement": "on_grid",
+        "jitter_ms": 0.47,
+        "positions": [
+          {
+            "step": 0,
+            "label": "1",
+            "count": 263,
+            "offset_ms": -0.02,
+            "jitter_ms": 1.0,
+            "velocity": 0.641
+          },
+          {
+            "step": 1,
+            "label": "e",
+            "count": 269,
+            "offset_ms": -1.58,
+            "jitter_ms": 1.14,
+            "velocity": 0.718
+          },
+          {
+            "step": 2,
+            "label": "&",
+            "count": 713,
+            "offset_ms": -1.75,
+            "jitter_ms": 0.12,
+            "velocity": 0.947
+          },
+          {
+            "step": 3,
+            "label": "a",
+            "count": 449,
+            "offset_ms": -2.07,
+            "jitter_ms": 2.12,
+            "velocity": 0.683
+          }
+        ],
+        "ghost_notes": null
+      },
+      {
+        "instrument": "snare",
+        "hits": 505,
+        "offset_ms": {
+          "value": 0.24,
+          "confidence": 0.7649999997587862,
+          "unit": "ms",
+          "note": null
+        },
+        "placement": "on_grid",
+        "jitter_ms": 0.2,
+        "positions": [
+          {
+            "step": 0,
+            "label": "1",
+            "count": 429,
+            "offset_ms": 0.37,
+            "jitter_ms": 0.18,
+            "velocity": 0.658
+          },
+          {
+            "step": 1,
+            "label": "e",
+            "count": 21,
+            "offset_ms": -1.47,
+            "jitter_ms": 0.28,
+            "velocity": 0.719
+          },
+          {
+            "step": 2,
+            "label": "&",
+            "count": 1,
+            "offset_ms": -54.59,
+            "jitter_ms": 0.0,
+            "velocity": 0.608
+          },
+          {
+            "step": 3,
+            "label": "a",
+            "count": 54,
+            "offset_ms": -1.24,
+            "jitter_ms": 0.57,
+            "velocity": 0.651
+          }
+        ],
+        "ghost_notes": 0
+      },
+      {
+        "instrument": "hihat",
+        "hits": 682,
+        "offset_ms": {
+          "value": -2.98,
+          "confidence": 0.7649999999998872,
+          "unit": "ms",
+          "note": null
+        },
+        "placement": "on_grid",
+        "jitter_ms": 0.08,
+        "positions": [
+          {
+            "step": 0,
+            "label": "1",
+            "count": 76,
+            "offset_ms": -1.84,
+            "jitter_ms": 0.04,
+            "velocity": 0.755
+          },
+          {
+            "step": 2,
+            "label": "&",
+            "count": 596,
+            "offset_ms": -3.12,
+            "jitter_ms": 0.08,
+            "velocity": 0.983
+          },
+          {
+            "step": 3,
+            "label": "a",
+            "count": 10,
+            "offset_ms": -7.35,
+            "jitter_ms": 1.49,
+            "velocity": 0.727
+          }
+        ],
+        "ghost_notes": null
+      }
+    ],
+    "relative_offsets_ms": {
+      "snare_vs_kick": {
+        "value": 0.17,
+        "confidence": 0.7649999997587862,
+        "unit": "ms",
+        "note": null
+      },
+      "hihat_vs_kick": {
+        "value": -3.05,
+        "confidence": 0.7649999999998872,
+        "unit": "ms",
+        "note": null
+      },
+      "perc_vs_kick": {
+        "value": -1.36,
+        "confidence": 0.765,
+        "unit": "ms",
+        "note": null
+      }
+    },
+    "accent_profile": {
+      "kick": [
+        0.723,
+        0.0,
+        0.0,
+        0.0,
+        0.866,
+        0.0,
+        0.0,
+        0.0,
+        0.836,
+        0.0,
+        0.0,
+        0.0,
+        0.765,
+        0.0,
+        0.0,
+        0.57
+      ],
+      "perc": [
+        0.615,
+        0.712,
+        0.951,
+        0.673,
+        0.69,
+        0.708,
+        0.941,
+        0.692,
+        0.637,
+        0.741,
+        0.948,
+        0.674,
+        0.679,
+        0.7,
+        0.949,
+        0.692
+      ],
+      "snare": [
+        0.696,
+        0.719,
+        0.0,
+        0.653,
+        0.659,
+        0.683,
+        0.0,
+        0.67,
+        0.615,
+        0.712,
+        0.608,
+        0.648,
+        0.657,
+        0.795,
+        0.0,
+        0.0
+      ],
+      "hihat": [
+        0.765,
+        0.0,
+        0.981,
+        0.727,
+        0.746,
+        0.0,
+        0.981,
+        0.0,
+        0.751,
+        0.0,
+        0.986,
+        0.0,
+        0.757,
+        0.0,
+        0.983,
+        0.0
+      ]
+    },
+    "template": {
+      "steps_per_beat": 4,
+      "beats_per_bar": 4,
+      "offsets_beats": [
+        0.00022,
+        -0.00306,
+        -0.00387,
+        -0.00468,
+        0.00042,
+        -0.0071,
+        -0.00401,
+        -0.00288,
+        -0.00031,
+        -0.00318,
+        -0.0039,
+        -0.00539,
+        0.00058,
+        -0.0038,
+        -0.00388,
+        -0.00174
+      ],
+      "velocities": [
+        0.703,
+        0.739,
+        1.0,
+        0.698,
+        0.761,
+        0.733,
+        0.994,
+        0.717,
+        0.784,
+        0.766,
+        0.999,
+        0.693,
+        0.722,
+        0.728,
+        0.999,
+        0.713
+      ],
+      "has_data": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "reference_bpm": 124.0
+    }
+  },
+  "patterns": {
+    "best": {
+      "value": "four_on_the_floor",
+      "confidence": 0.6249506611793952,
+      "unit": null,
+      "note": "Four-on-the-floor (house / tech house)"
+    },
+    "matches": [
+      {
+        "key": "four_on_the_floor",
+        "label": "Four-on-the-floor (house / tech house)",
+        "family": "electrónica",
+        "score": 0.817
+      },
+      {
+        "key": "rock_backbeat",
+        "label": "Backbeat (rock / pop)",
+        "family": "rock/pop",
+        "score": 0.686
+      },
+      {
+        "key": "pop_syncopated",
+        "label": "Backbeat sincopado (pop / funk)",
+        "family": "pop",
+        "score": 0.644
+      }
+    ],
+    "dominant": {
+      "kick": [
+        0.67,
+        0.0,
+        0.0,
+        0.0,
+        0.7,
+        0.0,
+        0.0,
+        0.0,
+        0.68,
+        0.0,
+        0.0,
+        0.0,
+        0.64,
+        0.0,
+        0.0,
+        0.02
+      ],
+      "perc": [
+        0.55,
+        0.43,
+        0.95,
+        0.6,
+        0.18,
+        0.26,
+        0.95,
+        0.64,
+        0.39,
+        0.41,
+        0.96,
+        0.57,
+        0.13,
+        0.23,
+        0.94,
+        0.54
+      ],
+      "snare": [
+        0.01,
+        0.07,
+        0.0,
+        0.14,
+        0.85,
+        0.01,
+        0.0,
+        0.01,
+        0.03,
+        0.04,
+        0.01,
+        0.15,
+        0.86,
+        0.01,
+        0.0,
+        0.0
+      ],
+      "hihat": [
+        0.1,
+        0.0,
+        0.8,
+        0.05,
+        0.1,
+        0.0,
+        0.8,
+        0.0,
+        0.13,
+        0.0,
+        0.8,
+        0.0,
+        0.08,
+        0.0,
+        0.8,
+        0.0
+      ]
+    },
+    "variation_bars": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      76,
+      77,
+      79,
+      80,
+      82,
+      83,
+      87,
+      88,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      124,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      143,
+      148,
+      149,
+      150,
+      151,
+      152,
+      166,
+      167,
+      183,
+      184
+    ],
+    "active_bars": 184,
+    "hat_rolls": {
+      "count": 0,
+      "subdivisions": []
+    },
+    "bar_rotation_steps": 0
+  },
+  "pocket": {
+    "bass_onsets": 2956,
+    "lock_ratio": {
+      "value": 0.105,
+      "confidence": 0.65025,
+      "unit": null,
+      "note": null
+    },
+    "pocket_ms": {
+      "value": 0.21,
+      "confidence": 0.6502490841806399,
+      "unit": "ms",
+      "note": null
+    },
+    "offbeat_ratio": 0.251,
+    "role": {
+      "value": "independent",
+      "confidence": 0.65025,
+      "unit": null,
+      "note": null
+    }
+  },
+  "voices": [
+    {
+      "role": "snare",
+      "hits": 505,
+      "centroid_hz": 1620.0,
+      "noisiness": -0.621,
+      "role_score": 0.817,
+      "occupancy": [
+        0.01,
+        0.07,
+        0.0,
+        0.14,
+        0.85,
+        0.01,
+        0.0,
+        0.01,
+        0.03,
+        0.04,
+        0.01,
+        0.15,
+        0.86,
+        0.01,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "role": "perc",
+      "hits": 782,
+      "centroid_hz": 4158.0,
+      "noisiness": -0.392,
+      "role_score": 0.506,
+      "occupancy": [
+        0.17,
+        0.33,
+        0.18,
+        0.32,
+        0.12,
+        0.24,
+        0.41,
+        0.37,
+        0.17,
+        0.2,
+        0.18,
+        0.25,
+        0.1,
+        0.2,
+        0.32,
+        0.41
+      ]
+    },
+    {
+      "role": "perc",
+      "hits": 591,
+      "centroid_hz": 5419.0,
+      "noisiness": -0.394,
+      "role_score": 0.508,
+      "occupancy": [
+        0.0,
+        0.0,
+        0.77,
+        0.19,
+        0.01,
+        0.0,
+        0.54,
+        0.01,
+        0.0,
+        0.01,
+        0.78,
+        0.18,
+        0.01,
+        0.0,
+        0.61,
+        0.05
+      ]
+    },
+    {
+      "role": "perc",
+      "hits": 140,
+      "centroid_hz": 1158.0,
+      "noisiness": -0.764,
+      "role_score": 0.522,
+      "occupancy": [
+        0.38,
+        0.02,
+        0.0,
+        0.04,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.21,
+        0.04,
+        0.0,
+        0.07,
+        0.0,
+        0.0,
+        0.0,
+        0.01
+      ]
+    },
+    {
+      "role": "perc",
+      "hits": 120,
+      "centroid_hz": 2652.0,
+      "noisiness": -0.524,
+      "role_score": 0.488,
+      "occupancy": [
+        0.04,
+        0.01,
+        0.01,
+        0.06,
+        0.03,
+        0.01,
+        0.0,
+        0.26,
+        0.03,
+        0.03,
+        0.0,
+        0.07,
+        0.02,
+        0.03,
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "role": "perc",
+      "hits": 43,
+      "centroid_hz": 914.0,
+      "noisiness": -1.073,
+      "role_score": 0.482,
+      "occupancy": [
+        0.0,
+        0.08,
+        0.0,
+        0.0,
+        0.02,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.14,
+        0.0,
+        0.0,
+        0.01,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "role": "perc",
+      "hits": 9,
+      "centroid_hz": 5865.0,
+      "noisiness": -0.705,
+      "role_score": 0.474,
+      "occupancy": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.01,
+        0.0,
+        0.0,
+        0.02,
+        0.0,
+        0.0,
+        0.01,
+        0.02
+      ]
+    },
+    {
+      "role": "perc",
+      "hits": 9,
+      "centroid_hz": 1834.0,
+      "noisiness": -0.564,
+      "role_score": 0.488,
+      "occupancy": [
+        0.01,
+        0.0,
+        0.0,
+        0.0,
+        0.02,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.01,
+        0.01,
+        0.0,
+        0.01
+      ]
+    }
+  ],
+  "alignment": {
+    "bar_one_audio_s": -0.9656
+  },
+  "artifacts": {
+    "drums_midi": "drums.mid",
+    "drums_quantized_midi": "drums_quantized.mid",
+    "groove_template_midi": "groove_template.mid",
+    "groove_json": "groove.json"
+  },
+  "skipped": {},
+  "notes": [
+    "kick: 777 candidatos descartados (la energía es de otro instrumento)",
+    "snare: 671 candidatos descartados (la energía es de otro instrumento)",
+    "hihat: 1684 candidatos descartados (la energía es de otro instrumento)",
+    "snare: 1613 golpes con otro timbre y sin rol de backbeat pasaron a percusión",
+    "Compás asumido 4/4. Batería en 3 clases (kick, snare/clap/rim, hats/platillos)."
+  ]
+}

@@ -1,0 +1,561 @@
+/* App shell and shared pieces. */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -40px;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--r-md);
+  font-weight: 600;
+  cursor: pointer;
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.app-header {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand__name {
+  font-size: 1rem;
+  font-weight: 750;
+  font-stretch: 118%;
+  white-space: nowrap;
+}
+.app-nav {
+  display: flex;
+  gap: 4px;
+}
+.app-nav__link {
+  padding: 8px 14px;
+  border-radius: 99px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.app-nav__link:hover {
+  color: var(--text);
+}
+.app-nav__link--on {
+  color: var(--text);
+  background: var(--panel-2);
+}
+.app-header__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  min-width: 0;
+}
+.mock-flag {
+  font-size: var(--fs-xs);
+  color: var(--warn);
+  white-space: nowrap;
+}
+.health {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.health--down {
+  color: var(--danger);
+}
+/* Language switch: quiet text buttons, the current one in --text. */
+.langswitch {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.langswitch__item {
+  display: inline-flex;
+  align-items: center;
+}
+.langswitch__sep {
+  color: var(--faint);
+  padding: 0 1px;
+}
+.langswitch__btn {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--faint);
+  font: inherit;
+  cursor: pointer;
+}
+.langswitch__btn:hover {
+  color: var(--text);
+}
+.langswitch__btn--on {
+  color: var(--text);
+  background: var(--panel-2);
+}
+.langswitch__btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+.access__lang {
+  position: fixed;
+  top: 14px;
+  right: var(--page-pad);
+}
+
+@media (max-width: 720px) {
+  .app-header {
+    gap: 12px;
+  }
+  .brand__name {
+    display: none;
+  }
+  .app-nav__link {
+    padding: 8px 11px;
+  }
+}
+/* Phones: brand mark, three links and the language switch share one row. The status stays for screen readers. */
+@media (max-width: 560px) {
+  .app-header {
+    gap: 8px;
+  }
+  .app-header__right {
+    gap: 4px;
+  }
+  .app-nav {
+    gap: 0;
+  }
+  .app-nav__link {
+    padding: 7px 8px;
+    font-size: var(--fs-sm);
+  }
+  .health {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .langswitch__btn {
+    min-width: 28px;
+    padding: 4px;
+  }
+}
+
+/* ------------------------------------------------------------- pages */
+.page {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 20px var(--page-pad) 88px;
+}
+.page--narrow {
+  max-width: 760px;
+}
+.page-title {
+  font-size: var(--fs-2xl);
+  font-weight: 750;
+  font-stretch: 115%;
+  margin-bottom: 8px;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: var(--fs-sm);
+  margin-bottom: 12px;
+}
+.back-link:hover {
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------- notices and errors */
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm);
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.notice--error {
+  border-color: transparent;
+  background: var(--danger-soft);
+}
+.notice--warn {
+  border-color: transparent;
+  background: var(--warn-soft);
+}
+.notice--info {
+  border-color: transparent;
+  background: var(--panel-2);
+}
+
+.error-state {
+  display: flex;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: var(--r-lg);
+  border: 1px solid transparent;
+  background: var(--danger-soft);
+  color: var(--text);
+  margin: 16px 0;
+}
+.error-state > svg {
+  color: var(--danger);
+  flex: none;
+  margin-top: 2px;
+}
+.error-state__title {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.error-state__detail {
+  color: var(--muted);
+  max-width: 62ch;
+}
+.error-state__actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+/* ------------------------------------------------------------- chips */
+.keychip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.keychip__camelot {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  background: var(--raised);
+}
+.keychip--dim {
+  opacity: 0.72;
+}
+
+/* Confidence dots and measured values. */
+.conf {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+.conf__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: 1px solid var(--faint);
+}
+.conf__dot--on {
+  border-color: var(--muted);
+  background: var(--muted);
+}
+
+.mv {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+}
+.mv__hedge {
+  color: var(--muted);
+  font-size: 0.85em;
+  font-weight: 400;
+}
+.mv--low {
+  opacity: 0.72;
+}
+.mv__low {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px dashed var(--muted);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  align-self: center;
+  font-family: var(--font-ui);
+}
+
+.conf-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: var(--fs-sm);
+}
+.conf-legend .conf {
+  margin: 0 8px 0 0;
+}
+
+.progress {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--raised);
+  overflow: hidden;
+}
+.progress__fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: var(--accent);
+  transition: transform 600ms linear;
+}
+
+/* ------------------------------------------------------------- dialog */
+.dialog {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 22px 24px 18px;
+  width: min(440px, calc(100vw - 32px));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: rgba(14, 17, 22, 0.7);
+}
+.dialog__title {
+  font-size: var(--fs-xl);
+  margin-bottom: 8px;
+}
+.dialog__body {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ------------------------------------------------------------- analysis layout */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+.grid > .panel,
+.grid > div {
+  grid-column: span 12;
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  .grid > .span-4 {
+    grid-column: span 4;
+  }
+  .grid > .span-5 {
+    grid-column: span 5;
+  }
+  .grid > .span-7 {
+    grid-column: span 7;
+  }
+  .grid > .span-8 {
+    grid-column: span 8;
+  }
+}
+.panel__foot {
+  margin-top: 12px;
+  font-size: var(--fs-sm);
+}
+.subhead {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 14px 18px;
+}
+.stats--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 14px;
+}
+.stat__value {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.stat__value .readout {
+  font-size: 1.375rem;
+}
+.stat__label {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.stat__hint {
+  font-size: var(--fs-xs);
+  color: var(--faint);
+}
+
+.summary {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.summary li {
+  position: relative;
+  padding-left: 16px;
+  max-width: 70ch;
+}
+.summary li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.missing {
+  padding: 8px 0;
+}
+.missing p + p {
+  margin-top: 4px;
+  font-size: var(--fs-sm);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--faint);
+  padding: 0 10px 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.table td {
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: middle;
+}
+.table tr:last-child td {
+  border-bottom: 0;
+}
+.table .num {
+  text-align: right;
+}
+/* Dim the cells, not the row: both would multiply. */
+.table tr.is-low {
+  opacity: 1;
+}
+.table tr.is-low :is(td, th) {
+  opacity: 0.72;
+}
+
+/* Wide tables scroll inside their panel instead of pushing the page sideways. */
+.table-scroll {
+  position: relative; /* contains the visually-hidden texts, which would escape the clipping */
+  overflow-x: auto;
+}
+
+.chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+}
+.chip__label {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.chip__value {
+  font-weight: 600;
+}
+.chip.is-low {
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+.legend {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend__sw {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.is-low {
+  opacity: 0.72;
+}

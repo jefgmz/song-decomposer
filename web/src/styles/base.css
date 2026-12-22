@@ -1,0 +1,251 @@
+/* Design tokens (docs/diseno.md). The app is slate and paper; color belongs to the music: four stem colors,
+   always the same, checked for color blindness on --panel. Energy (sections) is lightness, never a hue. */
+@import "@fontsource-variable/mona-sans/wdth.css";
+
+:root {
+  --bg: #1e232c;
+  --panel: #262c37;
+  --panel-2: #303744;
+  --raised: #3c4555;
+  --line: #4a5467;
+  --line-soft: #353d4b;
+  --text: #eef1f6;
+  --muted: #b4bdcc;
+  --faint: #9ca6b8; /* 4.5:1 or better on --bg, --panel and --panel-2 */
+
+  /* Actions, focus and the playhead: paper white, so they never read as a stem. */
+  --accent: #f4f1e8;
+  --accent-hover: #ffffff;
+  --accent-ink: #1e232c;
+  --accent-soft: rgba(244, 241, 232, 0.12);
+  --danger: #f08a86;
+  --danger-soft: rgba(240, 138, 134, 0.12);
+  --ok: #a9d6b8;
+  --warn: #e3c37c;
+  --warn-soft: rgba(227, 195, 124, 0.12);
+  --info: #b4c6de;
+
+  --stem-drums: #e67339;
+  --stem-bass: #0486d3;
+  --stem-vocals: #db4da7;
+  --stem-other: #3fb27e;
+  --stem-mix: #c3cad6;
+
+  /* The drum kit stays in the family of its stem. Rows are always labelled. */
+  --drum-kick: #e67339;
+  --drum-snare: #f3a477;
+  --drum-hihat: #f8d0b6;
+  --drum-perc: #b9825f;
+
+  /* Sections by energy: a drop is bright, a breakdown is dark. */
+  --sec-drop: #dfe5ee;
+  --sec-build: #a3aec0;
+  --sec-verse: #7d899d;
+  --sec-intro: #5f6a7e;
+  --sec-breakdown: #485266;
+
+  --font-ui: "Mona Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-readout: var(--font-ui);
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1.0625rem;
+  --fs-xl: 1.3125rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: clamp(2rem, 4.2vw, 3.25rem);
+
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+
+  --gap: 16px;
+  --page-pad: clamp(16px, 3.2vw, 44px);
+  --header-h: 60px;
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgba(244, 241, 232, 0.15);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  text-wrap: balance;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+a,
+label,
+select {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: var(--r-sm);
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+.muted {
+  color: var(--muted);
+}
+.faint {
+  color: var(--faint);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: var(--fs-md);
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 120ms, border-color 120ms;
+}
+.btn:hover:not(:disabled) {
+  background: var(--raised);
+  border-color: #5d687d;
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.btn--danger {
+  color: var(--danger);
+}
+.btn--danger-solid {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #2b0f0e;
+  font-weight: 600;
+}
+.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+}
+.btn--ghost:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--panel-2);
+}
+.btn--sm {
+  height: 32px;
+  padding: 0 12px;
+  font-size: var(--fs-sm);
+}
+.btn--sm.btn--icon {
+  width: 32px;
+  padding: 0;
+}
+.btn--icon {
+  width: 38px;
+  padding: 0;
+  justify-content: center;
+}
+.btn svg {
+  flex: none;
+}
+
+/* ------------------------------------------------------------- panels */
+.panel {
+  background: var(--panel);
+  border-radius: var(--r-lg);
+  padding: 22px 24px;
+}
+.panel__title {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.panel__lead {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  max-width: 68ch;
+  margin-bottom: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
