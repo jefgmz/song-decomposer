@@ -1,0 +1,17 @@
+.git
+.venv
+**/__pycache__
+.pytest_cache
+.ruff_cache
+out
+songs
+data
+eval_results
+web/node_modules
+web/dist
+*.wav
+*.mp3
+*.aif
+*.aiff
+*.flac
+.DS_Store

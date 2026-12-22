@@ -1,0 +1,40 @@
+# docker compose up --build   →  open http://localhost:8000
+services:
+  decomposer:
+    build:
+      context: .
+      args:
+        WITH_DEMUCS: "1"   # "0" = light image without neural separation
+    image: song-decomposer:latest
+    ports:
+      # This computer only. To open it to your local network: "8000:8000" and remove DECOMPOSER_PUBLISHED_LOCALLY
+      # below. The app will ask for the key printed in `docker compose logs`, or the one you set in
+      # DECOMPOSER_ACCESS_KEY.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # Your analyses (stems, MIDI, reports) stay in ./data, outside the container.
+      - ./data:/data
+      # The cache belongs to the container: the native app does not read what it writes.
+      - cache:/cache
+    environment:
+      DECOMPOSER_SEPARATOR: auto
+      DECOMPOSER_PUBLISHED_LOCALLY: "1"
+      DECOMPOSER_ACCESS_KEY: "${DECOMPOSER_ACCESS_KEY:-}"
+      DECOMPOSER_MAX_UPLOAD_MB: "400"
+      DECOMPOSER_CACHE_GB: "3"   # analysis cache (separated stems); least used is deleted first
+    # The app opens audio files from anywhere. If one exploited a decoder, it should find nothing:
+    # no privileges, no writes outside /data.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+    # A 6-minute track uses ~3 GB. If one asks for more, that analysis stops, not your other containers.
+    mem_limit: 6g
+    memswap_limit: 6g
+    restart: unless-stopped
+
+volumes:
+  cache:
