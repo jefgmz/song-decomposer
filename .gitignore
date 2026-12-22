@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Local analysis output and eval runs (regenerable)
+out/
+eval_results/
+.cache/
+
+# Audio never goes into git (copyright + size)
+*.wav
+*.mp3
+*.flac
+*.aif
+*.aiff
+*.m4a
+
+# app
+/data/
+web/node_modules/
+web/dist/
+
+.DS_Store
