@@ -61,6 +61,10 @@ class CaseResult:
         self.checks.append(Check(name, round(float(value), 3), f"≥ {limit}", bool(value >= limit)))
 
     def check_eq(self, name: str, value: Any, expected: Any) -> None:
+        """expected may be a list: any of them is right."""
+        if isinstance(expected, list):
+            self.checks.append(Check(name, value, " | ".join(map(str, expected)), value in expected))
+            return
         self.checks.append(Check(name, value, expected, value == expected))
 
 

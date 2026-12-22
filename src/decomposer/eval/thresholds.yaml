@@ -28,10 +28,11 @@ synthetic:
         recalibrate per kick type once real kicks are annotated (golden set).
     trap_rolls:
       half_time: true
-      pattern: trap_half
+      pattern: [trap_half, trap]
       reason: >-
         Trap written at 140 BPM is counted at 70 by most listeners (GTZAN hip hop is annotated that way,
-        finding 31). The report gives 70 and offers 140.
+        finding 31). The report gives 70 and offers 140. Without the neural beat model (an install without
+        the `separation` extra, as in CI) the grid counts 140 and the same groove is named trap.
     tech_house_mix:
       two_beat_loop: true
       reason: Same as tech_house_bass_bleed. It chooses beat 3 with a confidence of 0.6, which is fair.

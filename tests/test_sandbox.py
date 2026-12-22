@@ -117,6 +117,7 @@ print(round(load_audio(job / "input.m4a").duration))
     assert run.stdout.strip() == "1", run.stderr
 
 
+@pytest.mark.skipif(sys.platform != "darwin", reason="Seatbelt profiles are macOS only")
 def test_a_path_cannot_add_rules():
     evil = Path('/tmp/a") (allow default) ("')
     assert '(subpath "/private/tmp/a\\") (allow default) (\\"")' in sandbox.seatbelt_profile(
